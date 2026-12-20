@@ -11,6 +11,7 @@ await mkdir(directory,{recursive:true});
 const expected={};
 for(const [file,exportName] of Object.entries({'martlet.css':'martlet.css','fonts.css':'reference-fonts.css','shell.css':'reference-shell.css'})){
  const bytes=await readFile(resolve(source,'dist',exportName));
+ if(!bytes.toString('utf8').includes('SPDX-FileCopyrightText: 2026 James P. Howard, II') || !bytes.toString('utf8').includes('SPDX-License-Identifier: MIT') || !bytes.toString('utf8').includes('Permission is hereby granted') || !bytes.toString('utf8').includes('--martlet-design-system: "Martlet";') || !bytes.toString('utf8').includes('--martlet-version: "'+core.version+'";')) throw new Error(file+' lacks Core distribution provenance');
  expected[file]=createHash('sha256').update(bytes).digest('hex');
  if(process.argv.includes('--check')){
   const actual=await readFile(resolve(directory,file));
@@ -24,3 +25,17 @@ if(process.argv.includes('--check')){
  if(await readFile(resolve(directory,'core-styles.json'),'utf8')!==manifest)throw new Error('Core stylesheet manifest is stale');
 }else await writeFile(resolve(directory,'core-styles.json'),manifest);
 console.log(`${name}@${core.version}: canonical stylesheet bytes verified`);
+
+if(process.argv.includes('--check')){
+ const version=(await readFile(resolve(root,'VERSION'),'utf8')).trim();
+ const layout=await readFile(resolve(root,'_layouts/default.html'),'utf8');
+ for(const [key,value] of Object.entries({'design-system':'Martlet','design-system-version':core.version,'design-system-license':'MIT','design-system-author':'James P. Howard, II','design-system-implementation':'martletdesign/jekyll','design-system-implementation-version':version})){
+  if(!layout.includes('<meta name="'+key+'" content="'+value+'">'))throw new Error('Stale layout provenance: '+key);
+ }
+ const license=(await readFile(resolve(root,'LICENSE'),'utf8')).trimEnd().split('\n').map(line=>' *'+(line?' '+line:'')).join('\n');
+ for(const file of await readdir(resolve(root,'assets/js'))){
+  if(!/\.(?:js|mjs)$/.test(file))continue;
+  const code=await readFile(resolve(root,'assets/js',file),'utf8');
+  if(!code.startsWith('/*! Martlet Jekyll')||!code.includes('SPDX-License-Identifier: MIT')||!code.includes(license))throw new Error('Missing JavaScript license: '+file);
+ }
+}
