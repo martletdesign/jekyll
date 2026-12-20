@@ -1,3 +1,29 @@
+/*! @martlet/core v3.0.2
+ * SPDX-FileCopyrightText: 2026 James P. Howard, II
+ * SPDX-License-Identifier: MIT
+ *
+ * MIT License
+ *
+ * Copyright (c) 2026 James P. Howard, II
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 @font-face{font-family:Cambo;font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/cambo-latin-400-normal.8g9ZlP0h.woff2) format("woff2"),url(../fonts/cambo-latin-400-normal.PIAh7sIB.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Cinzel;font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/cinzel-latin-400-normal.DnUIPmzd.woff2) format("woff2"),url(../fonts/cinzel-latin-400-normal.C8jUSQqm.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Cinzel;font-style:normal;font-display:swap;font-weight:600;src:url(../fonts/cinzel-latin-600-normal.Dd5YO2UX.woff2) format("woff2"),url(../fonts/cinzel-latin-600-normal.CH_LB4su.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -32,3 +58,9 @@
 @font-face{font-family:IBM Plex Mono;font-style:italic;font-display:swap;font-weight:600;src:url(../fonts/ibm-plex-mono-latin-600-italic.DrfJ59vG.woff2) format("woff2"),url(../fonts/ibm-plex-mono-latin-600-italic.DYu2LnOQ.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:IBM Plex Mono;font-style:normal;font-display:swap;font-weight:700;src:url(../fonts/ibm-plex-mono-latin-700-normal.7sUh57Bg.woff2) format("woff2"),url(../fonts/ibm-plex-mono-latin-700-normal.CNHXzs6v.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:IBM Plex Mono;font-style:italic;font-display:swap;font-weight:700;src:url(../fonts/ibm-plex-mono-latin-700-italic.J6kahdQd.woff2) format("woff2"),url(../fonts/ibm-plex-mono-latin-700-italic.DHuxH1Z4.woff) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:where(html) {
+  --martlet-design-system: "Martlet";
+  --martlet-version: "3.0.2";
+  --martlet-license: "MIT";
+}
