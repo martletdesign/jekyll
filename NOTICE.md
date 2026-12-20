@@ -11,3 +11,7 @@ No Creative Tim source code or commercial UI blocks are included.
 ## Section photographs
 
 The host-owned selection of section photographs is third-party content under the individual CC BY 2.0, CC BY-SA 3.0 and CC BY-SA 4.0 licenses listed in SECONDARY-IMAGE-CREDITS.md and _hero_sources/provenance/. Cropped/resized derivatives retain those same licenses, including ShareAlike where applicable; they are not relicensed as MIT. Original byte-exact photographs and transformation metadata are included in the source archive. This does not relicense unrelated site code or the separately supplied homepage artwork.
+
+## Distribution provenance
+
+Vendored CSS retains the complete Core MIT license, SPDX attribution, version and namespaced provenance markers, byte-for-byte from the pinned Core distribution. First-party browser JavaScript carries its own complete MIT notice. The default layout exposes non-rendering design-system and Jekyll implementation metadata. These markers do not make network requests or collect telemetry. Preserve the license notices in redistributed substantial portions; third-party fonts and images retain their separate licenses. The standalone source archive continues to work without npm.
